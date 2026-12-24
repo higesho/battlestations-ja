@@ -10,6 +10,7 @@
 
 | 作品 | 状態 | ダウンロード |
 |---|---|---|
+| [Battlestations: Midway](https://higesho.github.io/battlestations-ja/midway/)（バトルステーションズ ミッドウェイ、2007年） | 公開中 | [BattlestationsMidway_JP.zip](https://github.com/higesho/battlestations-ja/releases/tag/midway-v1.0) |
 | [Battlestations: Pacific](https://higesho.github.io/battlestations-ja/pacific/)（バトルステーションズ パシフィック、2009年） | 公開中 | [BattlestationsPacific_JP.zip](https://github.com/higesho/battlestations-ja/releases/tag/pacific-v1.0) |
 
 入れ方と外し方は、サイトをご覧ください。
@@ -20,6 +21,8 @@
 `src/pacific/dll/` は、Battlestations: Pacific の日本語化 DLL（`winmm.dll`）のソースです。Visual Studio 2022 の `build.bat` でビルドします。プログラムの中の位置は固定値で持たず、起動のたびにパターンで探します。
 
 `src/pacific/tools/` は、文章の取り出し、フォントの作成、訳文の変換に使った Python のスクリプトです。
+
+`src/midway/` は、Battlestations: Midway の日本語化 DLL とスクリプトです。MinHook は `src/pacific/dll/minhook/` と同じものを使うので、`build.bat` がそこからコピーします。`bharness.bat` は、配布版の DLL を動かして確かめるときに使う試験用の DLL を作ります。
 
 訳文（`text.tsv`、`names.tsv`）とフォントは入っていないので、ビルドしただけの DLL では日本語になりません。
 
