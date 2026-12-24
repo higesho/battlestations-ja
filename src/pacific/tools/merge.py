@@ -36,6 +36,8 @@ if __name__=='__main__':
             if re.search(r': $',e): j=j.rstrip()
         if k.startswith('test.') or 'icontest' in k: j='-'
         o.append(k+'\t'+j)
+    x=R+'/text/extra.tsv'          # 英語版の文章ファイルに無く、鍵の名前がそのまま出てしまうもの
+    if os.path.exists(x): o+=[l for l in open(x,encoding='utf-8').read().split('\n') if '\t' in l and l.split('\t')[0] not in E]
     os.makedirs(R+'/build/BSPacific_JP',exist_ok=True)
     open(R+'/build/BSPacific_JP/text.tsv','w',encoding='utf-8',newline='\n').write('# Battlestations: Pacific 日本語化パッチの訳文。2 列目を書き換えると、次の起動から反映される（鍵は変えない。## は改行、#Mission…# #Control…# や変わった記号はボタンの絵やキー名）\n'+'\n'.join(o)+'\n')
     print('訳',len(o),'訳なし',len(miss),miss[:40])
